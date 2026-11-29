@@ -31,9 +31,9 @@ b {
 }
 #panel {
   position: absolute;
-  width: 200px;
+  width: 220px;
   top: 10px;
-  right: 0px;
+  right: 10px;
   padding: 0px;
 }
 #goal {
@@ -58,9 +58,15 @@ b {
 #message {
   visibility: hidden;
   position: absolute;
-  top: 310px;
-  left: 50px;
-  padding: 1px;
+  top: 320px;
+  left: 310px;
+  padding: 12px 18px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 2px solid #CC333F;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  text-align: center;
 }
 #message #solved {
   font-size: 24px;
@@ -89,14 +95,16 @@ b {
   border: 1px solid #ccc;
 }
 #program:empty::after {
-  content: "Drop functions here";
+  content: "여기에 함수를 드래그하거나 클릭해 추가하세요";
   font-weight: bold;
   color: #ccc;
+  font-size: 14px;
 }
 #available:empty::after {
-  content: "No functions available";
+  content: "사용 가능한 함수가 없습니다";
   font-weight: bold;
   color: #ccc;
+  font-size: 14px;
 }
 .transformer {
   display: inline-block;
