@@ -2,68 +2,44 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="ko">
     <head>
         <meta charset="utf-8" />
-        <title>Cube Composer - OSS 실습 에디션</title>
-        <meta name="author" content="David Peter (Modified for OSS Class)">
+        <title>Cube Composer - 한국어 패치 에디션</title>
+        <meta name="author" content="David Peter">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="함수형 프로그래밍 원리를 배우는 오픈소스 퍼즐 게임">
+        <meta name="description" content="함수형 프로그래밍의 함수 합성 원리를 배우는 퍼즐 게임">
         <link rel="stylesheet" type="text/css" href="dist/main.css">
         <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700">
         <link rel="icon" type="image/png" href="img/favicon-196.png" sizes="196x196">
         <link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32">
-        
         <style>
             body {
-                background-color: #eef2f6 !important;
-                color: #1e293b;
+                background-color: #f4f6f9 !important;
+                font-family: 'Roboto Condensed', 'Malgun Gothic', sans-serif;
             }
-            .oss-banner {
-                background-color: #1e3a8a;
-                color: #ffffff;
-                padding: 8px 16px;
-                border-radius: 6px;
-                margin-bottom: 15px;
-                font-size: 14px;
+            .ko-badge {
                 display: inline-block;
-                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            }
-            #panel {
-                background-color: #ffffff;
-                padding: 15px;
-                border-radius: 8px;
-                box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-            }
-            .button {
-                background-color: #2563eb !important;
-                color: #ffffff !important;
-                border-radius: 4px;
-                padding: 6px 14px;
-            }
-            .button:hover {
-                background-color: #1d4ed8 !important;
+                background-color: #1e3a8a;
+                color: #fff;
+                font-size: 12px;
+                padding: 3px 10px;
+                border-radius: 12px;
+                margin-bottom: 8px;
             }
         </style>
     </head>
     <body>
         <div id="container">
-            <div id="logo">
-                <img src="img/cube-composer.svg" width="200" height="35" alt="cube composer">
-            </div>
-            
-            <div class="oss-banner">
-                <strong>[오픈소스SW 개론 실습 버전]</strong> 아래 블록을 드래그하여 목표 큐브를 완성해보세요!
-            </div>
-
+            <div id="logo"><img src="img/cube-composer.svg" width="200" height="35" alt="cube composer"></div>
+            <div><span class="ko-badge">한국어 패치 적용 버전 (OSS 실습)</span></div>
             <div id="panel">
-                <b>레벨 선택 (Choose level):</b><br>
-                <select id="levels"></select>
-                <br><br>
-                <b>목표 패턴 (Goal):</b>
+                <b>스테이지 선택:</b><br>
+                <select id="levels"></select><br><br>
+                <b>목표 패턴:</b>
                 <div id="goal"></div>
                 <p id="help"></p>
             </div>
             <div id="message">
-                <span id="solved" class="animated">성공! (Solved ✓)</span>
-                <div class="buttons"><a id="nextlevel" class="button">다음 레벨 (<u>N</u>ext level)</a></div>
+                <span id="solved" class="animated">클리어! ✓</span>
+                <div class="buttons"><a id="nextlevel" class="button">다음 단계 (<u>N</u>ext level)</a></div>
             </div>
             <canvas id="canvas" width="1600" height="860"></canvas>
             <div id="controls">
@@ -79,12 +55,84 @@
             </div>
             <p class="footer">
                 Original game by <a href="https://david-peter.de/">David Peter</a> (MIT License). 
-                Original source on <a href="https://github.com/sharkdp/cube-composer">GitHub</a>.<br>
-                Modified for Open Source Software Practice.<br>
-                <iframe id="ghstars" src="https://ghbtns.com/github-btn.html?user=sharkdp&amp;repo=cube-composer&amp;type=star&amp;count=true" style="width: 96px; height: 20px; border: none; overflow: hidden"></iframe>
+                Source code on <a href="https://github.com/sharkdp/cube-composer">GitHub</a>.<br>
+                Korean Patch applied for Open Source Software Practice.
             </p>
         </div>
 
         <script type="text/javascript" src="dist/main.js"></script>
+
+        <!-- 게임 엔진(dist/main.js)이 동적으로 생성하는 영문 텍스트 자동 한글 패치 스크립트 -->
+        <script>
+            (function() {
+                const dictionary = {
+                    // 챕터 및 레벨 이름 치환
+                    "Tutorial": "튜토리얼",
+                    "Basics": "기초 연산",
+                    "Filtering": "필터링",
+                    "Mapping": "매핑 변환",
+                    "Sorting": "정렬과 순서",
+                    "Challenge": "심화 챌린지",
+                    "Level": "레벨",
+
+                    // 주요 도움말(#help) 문구 치환
+                    "Drag functions from the left box to the right box to transform the cubes.":
+                        "왼쪽 상자의 함수 블록을 오른쪽 파이프라인 상자로 드래그하여 큐브를 목표 모양으로 변환하세요.",
+                    "Click on a function in the right box to remove it.":
+                        "오른쪽 상자에 배치된 함수 블록을 클릭하면 제거할 수 있습니다.",
+                    "The order of functions matters!":
+                        "함수가 적용되는 순서가 매우 중요합니다! 블록의 위아래 순서를 바꿔보세요.",
+                    "Use the filter function to keep only cubes of a specific color.":
+                        "필터(filter) 함수를 사용하면 특정 색상의 큐브만 남기고 나머지를 걸러낼 수 있습니다.",
+                    "Use map to change the color of every cube.":
+                        "맵(map) 함수를 사용하면 모든 큐브의 색상을 일괄적으로 변경할 수 있습니다."
+                };
+
+                function translateText(text) {
+                    let result = text;
+                    for (const [eng, kor] of Object.entries(dictionary)) {
+                        if (result.includes(eng)) {
+                            result = result.replaceAll(eng, kor);
+                        }
+                    }
+                    return result;
+                }
+
+                function applyKoreanPatch() {
+                    // 1. 도움말(#help) 영역 번역
+                    const helpEl = document.getElementById('help');
+                    if (helpEl && helpEl.innerText) {
+                        const translated = translateText(helpEl.innerText);
+                        if (helpEl.innerText !== translated) {
+                            helpEl.innerText = translated;
+                        }
+                    }
+
+                    // 2. 레벨 선택 드롭다운(#levels) 옵션 번역
+                    const levelSelect = document.getElementById('levels');
+                    if (levelSelect) {
+                        Array.from(levelSelect.options).forEach(opt => {
+                            const translated = translateText(opt.text);
+                            if (opt.text !== translated) {
+                                opt.text = translated;
+                            }
+                        });
+                    }
+                }
+
+                // DOM 변경 감지기를 통해 스테이지가 바뀔 때마다 자동 번역 실행
+                const observer = new MutationObserver(() => {
+                    applyKoreanPatch();
+                });
+
+                window.addEventListener('DOMContentLoaded', () => {
+                    const targetNode = document.getElementById('panel');
+                    if (targetNode) {
+                        observer.observe(targetNode, { childList: true, subtree: true, characterData: true });
+                    }
+                    setTimeout(applyKoreanPatch, 300);
+                });
+            })();
+        </script>
     </body>
 </html>
