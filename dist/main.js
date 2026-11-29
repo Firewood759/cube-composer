@@ -6,7 +6,9 @@ var PS = {};
     return function(action) {
       return function(label) {
         return function() {
-          ga('send', 'event', category, action, label);
+          if (typeof ga === "function") {
+            ga('send', 'event', category, action, label);
+          }
           return {};
         };
       };
@@ -5518,7 +5520,7 @@ var PS = {};
   var Transformer = PS["Transformer"];
   var Types = PS["Types"];        
   var chapter0 = {
-      name: "Introduction", 
+      name: "튜토리얼 (Introduction)", 
       transformers: Helper.fromArray([ Helper.tuple("replaceYbyR")({
           name: "map {Yellow}\u21a6{Red}", 
           "function": Transformer.replaceSingle(Types.Yellow.value)(Types.Red.value)
@@ -5535,26 +5537,26 @@ var PS = {};
           "function": Transformer.mapReject(Types.Yellow.value)
       }) ]), 
       levels: Helper.fromArray([ Helper.level("0.1")({
-          name: "Transformation", 
-          help: new Data_Maybe.Just("In this game, your goal is to create a sequence of functions which\x0a                          transforms the colored cubes into the desired pattern (shown above).\x0a                          To change yellow cubes to red cubes, add the function `replaceYbyR` to your program.\x0a                          You can do so by clicking on the function or by dragging it to the\x0a                          program on the right."), 
+          name: "변환하기 (Transformation)", 
+          help: new Data_Maybe.Just("이 게임의 목표는 색깔 있는 큐브들을 위에 표시된 목표 패턴으로 변환하는 함수 시퀀스를 만드는 것입니다. 노란색 큐브를 빨간색 큐브로 바꾸려면 프로그램에 `replaceYbyR` 함수를 추가하세요. 함수를 클릭하거나 오른쪽 프로그램 영역으로 드래그하여 추가할 수 있습니다."), 
           difficulty: Types.Easy.value, 
           initial: [ [ Types.Yellow.value, Types.Yellow.value, Types.Red.value ], [ Types.Yellow.value, Types.Red.value ], [ Types.Red.value ], [ Types.Red.value ], [ Types.Yellow.value, Types.Red.value ], [ Types.Yellow.value, Types.Yellow.value, Types.Red.value ] ], 
           target: [ [ Types.Red.value, Types.Red.value, Types.Red.value ], [ Types.Red.value, Types.Red.value ], [ Types.Red.value ], [ Types.Red.value ], [ Types.Red.value, Types.Red.value ], [ Types.Red.value, Types.Red.value, Types.Red.value ] ]
       }), Helper.level("0.2")({
-          name: "Rejection", 
-          help: new Data_Maybe.Just("To remove all cubes of a specified color, use the <code>reject</code>\x0a                          function."), 
+          name: "제거하기 (Rejection)", 
+          help: new Data_Maybe.Just("지정된 색상의 모든 큐브를 제거하려면 <code>reject</code> 함수를 사용하세요."), 
           difficulty: Types.Easy.value, 
           initial: [ [ Types.Yellow.value, Types.Yellow.value, Types.Red.value ], [ Types.Yellow.value, Types.Red.value ], [ Types.Red.value ], [ Types.Red.value ], [ Types.Yellow.value, Types.Red.value ], [ Types.Yellow.value, Types.Yellow.value, Types.Red.value ] ], 
           target: [ [ Types.Red.value ], [ Types.Red.value ], [ Types.Red.value ], [ Types.Red.value ], [ Types.Red.value ], [ Types.Red.value ] ]
       }), Helper.level("0.3")({
-          name: "Composition", 
-          help: new Data_Maybe.Just("Most levels require a combination of two or more functions. Try to\x0a                          add the functions `stackY` and `rejectY` to your program. Note that\x0a                          you can change the order of the functions by drag and drop. Try to\x0a                          understand the effect of `stackY` by observing how the cubes change."), 
+          name: "함수 합성 (Composition)", 
+          help: new Data_Maybe.Just("대부분의 스테이지는 두 개 이상의 함수를 조합해야 합니다. 프로그램에 `stackY`와 `rejectY` 함수를 추가해 보세요. 드래그 앤 드롭으로 함수의 순서를 바꿀 수 있습니다. 큐브가 어떻게 변하는지 관찰하며 `stackY`의 효과를 이해해 보세요."), 
           difficulty: Types.Easy.value, 
           initial: [ [ Types.Yellow.value, Types.Yellow.value, Types.Red.value ], [ Types.Yellow.value, Types.Red.value ], [ Types.Red.value ], [ Types.Red.value ], [ Types.Yellow.value, Types.Red.value ], [ Types.Yellow.value, Types.Yellow.value, Types.Red.value ] ], 
           target: [ [ Types.Red.value, Types.Yellow.value ], [ Types.Red.value, Types.Yellow.value ], [ Types.Red.value, Types.Yellow.value ], [ Types.Red.value, Types.Yellow.value ], [ Types.Red.value, Types.Yellow.value ], [ Types.Red.value, Types.Yellow.value ] ]
       }), Helper.level("0.4")({
-          name: "Spanish flag", 
-          help: new Data_Maybe.Just("Try this on your own. You need to compose three\x0a                          functions."), 
+          name: "스페인 국기 (Spanish flag)", 
+          help: new Data_Maybe.Just("이번에는 스스로 해결해 보세요. 세 개의 함수를 합성해야 합니다."), 
           difficulty: Types.Medium.value, 
           initial: [ [ Types.Yellow.value, Types.Yellow.value, Types.Red.value ], [ Types.Yellow.value, Types.Red.value ], [ Types.Red.value ], [ Types.Red.value ], [ Types.Yellow.value, Types.Red.value ], [ Types.Yellow.value, Types.Yellow.value, Types.Red.value ] ], 
           target: [ [ Types.Red.value, Types.Yellow.value, Types.Red.value ], [ Types.Red.value, Types.Yellow.value, Types.Red.value ], [ Types.Red.value, Types.Yellow.value, Types.Red.value ], [ Types.Red.value, Types.Yellow.value, Types.Red.value ], [ Types.Red.value, Types.Yellow.value, Types.Red.value ], [ Types.Red.value, Types.Yellow.value, Types.Red.value ] ]
