@@ -10,7 +10,7 @@ import Types (Chapter, Cube(..), Difficulty(..))
 
 chapter0 :: Chapter
 chapter0 = {
-    name: "Introduction",
+    name: "튜토리얼 (Introduction)",
 
     transformers: fromArray [
         "replaceYbyR" :> {
@@ -33,38 +33,37 @@ chapter0 = {
 
     levels: fromArray [
         "0.1" :-> {
-            name: "Transformation",
-            help: Just """In this game, your goal is to create a sequence of functions which
-                          transforms the colored cubes into the desired pattern (shown above).
-                          To change yellow cubes to red cubes, add the function `replaceYbyR` to your program.
-                          You can do so by clicking on the function or by dragging it to the
-                          program on the right.""",
+            name: "변환하기 (Transformation)",
+            help: Just """이 게임의 목표는 색깔 있는 큐브들을 위에 표시된 목표 패턴으로 변환하는
+                          함수 시퀀스를 만드는 것입니다. 노란색 큐브를 빨간색 큐브로 바꾸려면
+                          프로그램에 `replaceYbyR` 함수를 추가하세요.
+                          함수를 클릭하거나 오른쪽 프로그램 영역으로 드래그하여 추가할 수 있습니다.""",
             difficulty: Easy,
             initial: [[Yellow, Yellow, Red], [Yellow, Red], [Red], [Red], [Yellow, Red], [Yellow, Yellow, Red]],
             target: [[Red, Red, Red], [Red, Red], [Red], [Red], [Red, Red], [Red, Red, Red]]
         },
         "0.2" :-> {
-            name: "Rejection",
-            help: Just """To remove all cubes of a specified color, use the <code>reject</code>
-                          function.""",
+            name: "제거하기 (Rejection)",
+            help: Just """지정된 색상의 모든 큐브를 제거하려면 <code>reject</code>
+                          함수를 사용하세요.""",
             difficulty: Easy,
             initial: [[Yellow, Yellow, Red], [Yellow, Red], [Red], [Red], [Yellow, Red], [Yellow, Yellow, Red]],
             target: [[Red], [Red], [Red], [Red], [Red], [Red]]
         },
         "0.3" :-> {
-            name: "Composition",
-            help: Just """Most levels require a combination of two or more functions. Try to
-                          add the functions `stackY` and `rejectY` to your program. Note that
-                          you can change the order of the functions by drag and drop. Try to
-                          understand the effect of `stackY` by observing how the cubes change.""",
+            name: "함수 합성 (Composition)",
+            help: Just """대부분의 스테이지는 두 개 이상의 함수를 조합해야 합니다.
+                          프로그램에 `stackY`와 `rejectY` 함수를 추가해 보세요.
+                          드래그 앤 드롭으로 함수의 순서를 바꿀 수 있습니다.
+                          큐브가 어떻게 변하는지 관찰하며 `stackY`의 효과를 이해해 보세요.""",
             difficulty: Easy,
             initial: [[Yellow, Yellow, Red], [Yellow, Red], [Red], [Red], [Yellow, Red], [Yellow, Yellow, Red]],
             target: [[Red, Yellow], [Red, Yellow], [Red, Yellow], [Red, Yellow], [Red, Yellow], [Red, Yellow]]
         },
         "0.4" :-> {
-            name: "Spanish flag",
-            help: Just """Try this on your own. You need to compose three
-                          functions.""",
+            name: "스페인 국기 (Spanish flag)",
+            help: Just """이번에는 스스로 해결해 보세요. 세 개의 함수를
+                          합성해야 합니다.""",
             difficulty: Medium,
             initial: [[Yellow, Yellow, Red], [Yellow, Red], [Red], [Red], [Yellow, Red], [Yellow, Yellow, Red]],
             target: [[Red, Yellow, Red], [Red, Yellow, Red], [Red, Yellow, Red], [Red, Yellow, Red], [Red, Yellow, Red], [Red, Yellow, Red]]
