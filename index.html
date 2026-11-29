@@ -15,24 +15,41 @@
                 background-color: #f4f6f9 !important;
                 font-family: 'Roboto Condensed', 'Malgun Gothic', sans-serif;
             }
-            .ko-badge {
-                display: inline-block;
+            .top-oss-bar {
                 background-color: #1e3a8a;
-                color: #fff;
-                font-size: 12px;
-                padding: 3px 10px;
-                border-radius: 12px;
-                margin-bottom: 8px;
+                color: #ffffff;
+                text-align: center;
+                padding: 6px 12px;
+                font-size: 13px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            /* 버튼과 드롭다운이 캔버스 레이어에 가려 클릭되지 않는 현상 방지 */
+            #panel, #message, #controls, .button, select {
+                position: relative;
+                z-index: 50 !important;
+            }
+            #message {
+                position: absolute !important;
+                z-index: 100 !important;
+            }
+            #nextlevel {
+                cursor: pointer !important;
+                pointer-events: auto !important;
             }
         </style>
     </head>
     <body>
+        <!-- #container 바깥에 배치하여 원본 CSS 좌표 계산 유지 -->
+        <div class="top-oss-bar">
+            <strong>[한국어 패치 적용 버전 - 오픈소스SW 개론 실습]</strong> 왼쪽 함수 블록을 오른쪽으로 드래그해 목표 패턴을 완성하세요.
+        </div>
+
         <div id="container">
             <div id="logo"><img src="img/cube-composer.svg" width="200" height="35" alt="cube composer"></div>
-            <div><span class="ko-badge">한국어 패치 적용 버전 (OSS 실습)</span></div>
             <div id="panel">
                 <b>스테이지 선택:</b><br>
-                <select id="levels"></select><br><br>
+                <select id="levels"></select>
                 <b>목표 패턴:</b>
                 <div id="goal"></div>
                 <p id="help"></p>
@@ -62,75 +79,47 @@
 
         <script type="text/javascript" src="dist/main.js"></script>
 
-        <!-- 게임 엔진(dist/main.js)이 동적으로 생성하는 영문 텍스트 자동 한글 패치 스크립트 -->
+        <!-- #levels 드롭다운은 건드리지 않고 #help 설명문만 안전하게 번역하는 스크립트 -->
         <script>
             (function() {
-                const dictionary = {
-                    // 챕터 및 레벨 이름 치환
-                    "Tutorial": "튜토리얼",
-                    "Basics": "기초 연산",
-                    "Filtering": "필터링",
-                    "Mapping": "매핑 변환",
-                    "Sorting": "정렬과 순서",
-                    "Challenge": "심화 챌린지",
-                    "Level": "레벨",
-
-                    // 주요 도움말(#help) 문구 치환
-                    "Drag functions from the left box to the right box to transform the cubes.":
-                        "왼쪽 상자의 함수 블록을 오른쪽 파이프라인 상자로 드래그하여 큐브를 목표 모양으로 변환하세요.",
-                    "Click on a function in the right box to remove it.":
-                        "오른쪽 상자에 배치된 함수 블록을 클릭하면 제거할 수 있습니다.",
-                    "The order of functions matters!":
-                        "함수가 적용되는 순서가 매우 중요합니다! 블록의 위아래 순서를 바꿔보세요.",
-                    "Use the filter function to keep only cubes of a specific color.":
-                        "필터(filter) 함수를 사용하면 특정 색상의 큐브만 남기고 나머지를 걸러낼 수 있습니다.",
-                    "Use map to change the color of every cube.":
-                        "맵(map) 함수를 사용하면 모든 큐브의 색상을 일괄적으로 변경할 수 있습니다."
-                };
-
-                function translateText(text) {
-                    let result = text;
-                    for (const [eng, kor] of Object.entries(dictionary)) {
-                        if (result.includes(eng)) {
-                            result = result.replaceAll(eng, kor);
-                        }
+                const helpTranslations = [
+                    {
+                        match: "In this game, your goal is to create a sequence of functions",
+                        ko: "이 게임의 목표는 색깔 있는 큐브들을 위에 표시된 목표 패턴으로 변환하는 함수 시퀀스를 만드는 것입니다. 노란색 큐브를 빨간색 큐브로 바꾸려면 아래 함수를 클릭하거나 오른쪽 프로그램 상자로 드래그하세요."
+                    },
+                    {
+                        match: "To remove all cubes of a specified color",
+                        ko: "지정된 색상의 모든 큐브를 제거하려면 reject 함수를 사용하세요."
+                    },
+                    {
+                        match: "Most levels require a combination of two or more functions",
+                        ko: "대부분의 스테이지는 두 개 이상의 함수를 조합해야 합니다. 드래그 앤 드롭으로 함수의 순서를 바꿀 수 있습니다."
+                    },
+                    {
+                        match: "Try this on your own. You need to compose three",
+                        ko: "이번에는 스스로 해결해 보세요. 세 개의 함수를 합성해야 합니다."
                     }
-                    return result;
-                }
+                ];
 
-                function applyKoreanPatch() {
-                    // 1. 도움말(#help) 영역 번역
+                function translateHelpOnly() {
                     const helpEl = document.getElementById('help');
-                    if (helpEl && helpEl.innerText) {
-                        const translated = translateText(helpEl.innerText);
-                        if (helpEl.innerText !== translated) {
-                            helpEl.innerText = translated;
+                    if (!helpEl) return;
+                    const currentText = helpEl.innerText || "";
+                    for (const item of helpTranslations) {
+                        if (currentText.includes(item.match)) {
+                            helpEl.innerText = item.ko;
+                            break;
                         }
                     }
-
-                    // 2. 레벨 선택 드롭다운(#levels) 옵션 번역
-                    const levelSelect = document.getElementById('levels');
-                    if (levelSelect) {
-                        Array.from(levelSelect.options).forEach(opt => {
-                            const translated = translateText(opt.text);
-                            if (opt.text !== translated) {
-                                opt.text = translated;
-                            }
-                        });
-                    }
                 }
-
-                // DOM 변경 감지기를 통해 스테이지가 바뀔 때마다 자동 번역 실행
-                const observer = new MutationObserver(() => {
-                    applyKoreanPatch();
-                });
 
                 window.addEventListener('DOMContentLoaded', () => {
-                    const targetNode = document.getElementById('panel');
-                    if (targetNode) {
-                        observer.observe(targetNode, { childList: true, subtree: true, characterData: true });
+                    const helpEl = document.getElementById('help');
+                    if (helpEl) {
+                        const observer = new MutationObserver(() => translateHelpOnly());
+                        observer.observe(helpEl, { childList: true, characterData: true, subtree: true });
                     }
-                    setTimeout(applyKoreanPatch, 300);
+                    setTimeout(translateHelpOnly, 200);
                 });
             })();
         </script>
